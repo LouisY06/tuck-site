@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report a note in Tuck</title>
+<meta name="description" content="Tell us about a note someone sent you in Tuck.">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a class="name" href="./" aria-label="Tuck"><span>t</span><span>u</span><span>c</span><span>k</span></a><a class="other" href="./">Help</a></nav>
+<main class="sheet"><div class="paper">
+<h1>Report a note</h1>
+<p>If someone sent you a drawing or caption that’s threatening, sexual, hateful or otherwise not okay, tell us and we’ll look at it. We can remove notes and accounts.</p>
+<a class="button" id="send" href="mailto:lyu061205@gmail.com?subject=Report%20a%20note%20in%20Tuck">Email a report</a>
+<p class="small" id="which">To say which note it is, open the note in Tuck and tap the flag. It brings you back here with the note filled in.</p>
+<p class="small">The address is <a href="mailto:lyu061205@gmail.com?subject=Report%20a%20note%20in%20Tuck">lyu061205@gmail.com</a>. We won’t tell the other person that you reported them.</p>
+
+<h2>To stop them now</h2>
+<p>Send your report first. Then open Settings in Tuck and delete the scrapbook you share with them. They can’t send you anything after that.</p>
+
+<p>If you’re in danger, call your local emergency number.</p>
+</div></main>
+<script>
+// The app opens this page with the note's id. Anything that isn't one is ignored.
+const note = new URLSearchParams(location.search).get("note") ?? "";
+if (/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(note)) {
+  document.getElementById("send").href += "&body=" + encodeURIComponent(`Note: ${note}\n\nWhat’s wrong with it:\n`);
+  const which = document.getElementById("which");
+  which.textContent = "The email will say which note it is: ";
+  which.append(Object.assign(document.createElement("span"), { className: "id", textContent: note }));
+}
+</script>
+</body>
+</html>
